@@ -7,7 +7,7 @@ import time
 
 class TestAddAdvertisment:
 
-    #создание объявления неавторизованным пользователем
+    #проверка создания объявления неавторизованным пользователем
     def test_add_advertisment_without_user_auth(self, driver):
 
         wait = WebDriverWait(driver, 5)
@@ -17,7 +17,7 @@ class TestAddAdvertisment:
 
         assert popup_title.text == 'Чтобы разместить объявление, авторизуйтесь'
 
-    #создание объявления авторизованным пользователем
+    #проверка создания объявления авторизованным пользователем
     def test_addvertisment_with_user_auth(self, driver):
         wait = WebDriverWait(driver, 10)
         unique_suffix = str(int(time.time()))
