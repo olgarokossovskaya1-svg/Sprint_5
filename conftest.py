@@ -1,11 +1,12 @@
 import pytest
 from selenium import webdriver
+import urls
 
 
 @pytest.fixture
 def driver():
     driver = webdriver.Chrome()
-    driver.get("https://qa-desk.education-services.ru/")
+    driver.get(urls.BASE_URL)
 
     yield driver
 

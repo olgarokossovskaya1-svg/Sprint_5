@@ -4,6 +4,7 @@ import locators
 import data
 from selenium.webdriver.common.by import By
 import time
+import helpers
 
 class TestAddAdvertisment:
 
@@ -55,27 +56,4 @@ class TestAddAdvertisment:
         wait.until(expected_conditions.presence_of_element_located(locators.PROFILE_TITLE_MY_ADS))
         wait.until(expected_conditions.presence_of_all_elements_located(locators.PROFILE_CARD_TITLES))
 
-        card_found = False
-
-        while True:
-            titles = driver.find_elements(*locators.PROFILE_CARD_TITLES)
-            titles_texts = [t.text.strip() for t in titles]
-
-            print('Найденные объявления:', titles_texts)
-            print('Ищем:', ad_title)
-            print('Количество найденных заголовков:', len(titles))
-
-            if ad_title in titles_texts:
-                card_found = True
-                break
-
-            next_buttons = driver.find_elements(*locators.PROFILE_PAGINATION_NEXT)
-
-            if not next_buttons:
-                break
-
-            next_buttons[0].click()
-
-            wait.until(expected_conditions.presence_of_all_elements_located(locators.PROFILE_CARD_TITLES))
-
-        assert card_found, 'Карточка не найдена ни на одной странице профиля'
+        helpers.find_advertisement_in_profile(driver, ad_title)

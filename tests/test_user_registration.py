@@ -3,6 +3,7 @@ from selenium.webdriver.support.wait import WebDriverWait
 import random
 import locators
 import data
+import urls
 
 class TestRegistration:
 
@@ -15,14 +16,14 @@ class TestRegistration:
         wait.until(expected_conditions.element_to_be_clickable(locators.BTN_ENTER_REG)).click()
         wait.until(expected_conditions.element_to_be_clickable(locators.BTN_NO_ACC)).click()
 
-        driver.find_element(*locators.INP_ENTER_EMAIL).send_keys(email)
+        wait.until(expected_conditions.element_to_be_clickable(locators.INP_ENTER_EMAIL)).send_keys(email)
         driver.find_element(*locators.INP_ENTER_PASS).send_keys(password)
         driver.find_element(*locators.INP_SUBMIT_PASS).send_keys(password)
         driver.find_element(*locators.BTN_CREATE_ACC).click()
 
         wait = WebDriverWait(driver, 10)
 
-        assert wait.until(expected_conditions.url_to_be("https://qa-desk.education-services.ru/regiatration"))
+        assert wait.until(expected_conditions.url_contains(urls.REGISTRATION_URL))
         assert wait.until(expected_conditions.visibility_of_element_located(locators.USER_AVATAR))
         assert wait.until(expected_conditions.visibility_of_element_located(locators.USER_NICKNAME))
 
