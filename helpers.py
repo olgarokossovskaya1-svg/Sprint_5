@@ -11,12 +11,12 @@ def find_advertisement_in_profile(driver, ad_title):
         titles_texts = [title.text.strip() for title in titles]
 
         if ad_title in titles_texts:
-            return
+            return True
 
         next_buttons = driver.find_elements(*locators.PROFILE_PAGINATION_NEXT)
 
         if not next_buttons:
-            raise AssertionError(f'Объявление "{ad_title}" не найдено ни на одной странице профиля')
+            return False
 
         next_buttons[0].click()
 

@@ -56,4 +56,5 @@ class TestAddAdvertisment:
         wait.until(expected_conditions.presence_of_element_located(locators.PROFILE_TITLE_MY_ADS))
         wait.until(expected_conditions.presence_of_all_elements_located(locators.PROFILE_CARD_TITLES))
 
-        helpers.find_advertisement_in_profile(driver, ad_title)
+        assert helpers.find_advertisement_in_profile(driver, ad_title), \
+f'Объявление "{ad_title}" не найдено ни на одной странице профиля'

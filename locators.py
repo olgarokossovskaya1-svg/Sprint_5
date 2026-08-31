@@ -28,7 +28,7 @@ USER_AVATAR = (By.CLASS_NAME, 'circleSmall')
 USER_NICKNAME = (By.CSS_SELECTOR, 'h3.profileText.name')
 
 #pop_up_create_ad_for_non_auth_users
-POP_UP_AUTH_TITLE = (By.XPATH, "//h1[contains(@class,'h1') and contains(., 'Чтобы разместить объявление')]")
+POP_UP_AUTH_TITLE = (By.XPATH, "//form[contains(@class,'popUp_shell')]//h1")
 
 #creating_adv
 INP_ADV_NAME = (By.NAME, 'name')
